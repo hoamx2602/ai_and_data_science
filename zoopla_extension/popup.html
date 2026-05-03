@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <span class="logo">🏠</span>
+      <h1>Zoopla Crawler</h1>
+    </header>
+
+    <section id="crawlCurrentPageSection" class="card card-highlight">
+      <h2 class="card-title">Listing page</h2>
+      <p class="card-desc" id="crawlCurrentPageDesc">You're on a listing detail page. Click to save this page's data locally (and auto-push to backend if enabled).</p>
+      <button type="button" id="btnCrawlCurrentPage" class="btn btn-primary btn-block">Crawl this page</button>
+      <p id="crawlCurrentPageStatus" class="card-desc muted small"></p>
+    </section>
+
+    <section class="card card-highlight">
+      <h2 class="card-title">Config & Collect <span id="tabContextLabel" class="muted"></span></h2>
+      <p class="card-desc">Config and queue are tied to the <strong>current tab</strong>. Each tab has its own config and queue. Configure Backend URL in Settings.</p>
+      <div class="form-group">
+        <label for="inputMaxRecords">Max records</label>
+        <input type="number" id="inputMaxRecords" min="1" max="5000" value="500" class="input">
+      </div>
+      <div class="form-group">
+        <label for="inputAutoPushEvery">Auto-push to backend every (records)</label>
+        <input type="number" id="inputAutoPushEvery" min="1" max="1000" value="50" class="input" placeholder="50">
+      </div>
+      <div id="configUnlockedArea">
+        <button type="button" id="btnSaveConfig" class="btn btn-primary">Save config</button>
+      </div>
+      <div id="configLockedArea" class="hidden">
+        <p class="card-desc muted">Config is locked. Use \"Clear data\" below to unlock and edit.</p>
+        <button type="button" id="btnCollectMulti" class="btn btn-primary">Collect links (multi-page)</button>
+      </div>
+      <div id="collectProgress" class="progress-box hidden">
+        <p id="collectProgressText" class="progress-text"></p>
+      </div>
+      <div id="linksInfo" class="links-info-box">
+        <p id="linksInfoNoQueue" class="card-desc muted">This tab has no links yet. Save config (if needed), then click <strong>Collect links (multi-page)</strong>.</p>
+        <div id="linksInfoHasQueue" class="hidden">
+          <p class="card-desc">This tab: <strong id="linksCount">0</strong> links<span id="linksLocationSpan"></span>. Click \"Crawl pages\" to extract data (auto-push every X records).</p>
+          <button type="button" id="btnCrawlPages" class="btn btn-primary btn-block">Crawl pages</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Crawling tabs</h2>
+      <p class="card-desc muted">Other tabs with a queue / currently crawling. Click an item to jump to that tab.</p>
+      <div id="activeCrawlTabsList" class="active-crawl-tabs"></div>
+    </section>
+
+    <section class="card">
+      <p id="savedCount" class="card-desc">Loading...</p>
+      <div class="btn-row">
+        <button type="button" id="btnExportCsv" class="btn">Export CSV</button>
+        <button type="button" id="btnClearAll" class="btn">Clear data</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="#" id="linkOptions" class="link">Settings (Backend URL)</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
